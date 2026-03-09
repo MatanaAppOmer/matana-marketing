@@ -9,9 +9,9 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.matana-il.com"),
-  title: "MATANA — Employee Experience Platform",
+  title: "MATANA — Employee Experience Platform for HR Teams",
   description:
-    "MATANA is an Employee Experience Platform that helps HR teams manage gifts, perks, events, and employee engagement in one unified system.",
+    "Manage gifts, perks, events, and employee engagement in one beautiful platform.",
   keywords: [
     "employee experience platform",
     "employee perks management",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     "employee value platform",
   ],
   openGraph: {
-    title: "MATANA — Employee Experience Platform",
+    title: "MATANA — Employee Experience Platform for HR Teams",
     description:
-      "Manage employee gifts, perks, events, and engagement in one beautiful platform.",
+      "Manage gifts, perks, events, and employee engagement in one beautiful platform.",
     url: "https://www.matana-il.com",
     siteName: "MATANA",
     images: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "MATANA — Employee Experience Platform",
+        alt: "MATANA — Employee Experience Platform for HR Teams",
       },
     ],
     locale: "en_US",
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MATANA — Employee Experience Platform",
+    title: "MATANA — Employee Experience Platform for HR Teams",
     description:
-      "Manage employee gifts, perks, events, and engagement in one unified system.",
+      "Manage gifts, perks, events, and employee engagement in one beautiful platform.",
     images: ["/opengraph-image"],
   },
   icons: {
