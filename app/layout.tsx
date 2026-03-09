@@ -8,9 +8,10 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "MATANA — The Employee Experience Platform",
+  metadataBase: new URL("https://www.matana-il.com"),
+  title: "MATANA — Employee Experience Platform",
   description:
-    "MATANA is the employee experience platform for HR and EX teams. Manage gifts, perks, events, clubs, budgets, and employee engagement from one powerful platform — with a beautiful mobile app for every employee.",
+    "MATANA is an Employee Experience Platform that helps HR teams manage gifts, perks, events, and employee engagement in one unified system.",
   keywords: [
     "employee experience platform",
     "employee perks management",
@@ -22,18 +23,31 @@ export const metadata: Metadata = {
     "employee value platform",
   ],
   openGraph: {
-    title: "MATANA — The Employee Experience Platform",
+    title: "MATANA — Employee Experience Platform",
     description:
-      "One platform that brings together gifts, perks, events, clubs, and budget management — with a powerful dashboard for HR teams and a beautiful mobile app for employees.",
+      "Manage employee gifts, perks, events, and engagement in one beautiful platform.",
+    url: "https://www.matana-il.com",
     siteName: "MATANA",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "MATANA — Employee Experience Platform",
+      },
+    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MATANA — The Employee Experience Platform",
+    title: "MATANA — Employee Experience Platform",
     description:
-      "Managed by HR teams. Loved by every employee. One platform for perks, gifts, events, and engagement.",
+      "Manage employee gifts, perks, events, and engagement in one unified system.",
+    images: ["/opengraph-image"],
+  },
+  icons: {
+    icon: "/favicon.ico",
   },
 };
 
