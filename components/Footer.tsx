@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-400">
@@ -6,23 +8,20 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shrink-0">
-                <svg
-                  className="w-4 h-4 text-white"
-                  fill="currentColor"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8z" />
-                  <path d="M5 6.5A1.5 1.5 0 016.5 5h3A1.5 1.5 0 0111 6.5v3A1.5 1.5 0 019.5 11h-3A1.5 1.5 0 015 9.5v-3z" />
-                </svg>
-              </div>
+              <Image
+                src="/_MATANA%20Employee%20App%20Icon.png"
+                alt="MATANA"
+                width={32}
+                height={32}
+                className="rounded-lg shrink-0"
+              />
               <span className="font-bold text-white text-lg tracking-tight">
                 MATANA
               </span>
             </div>
             <p className="text-sm leading-relaxed max-w-xs">
-              The employee value platform. Managed by HR teams. Experienced by
-              employees.
+              The employee experience platform. Managed by HR teams. Loved by
+              every employee.
             </p>
           </div>
 
@@ -95,12 +94,18 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-sm hover:text-white transition-colors">
+                <a
+                  href="/privacy-policy"
+                  className="text-sm hover:text-white transition-colors"
+                >
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-sm hover:text-white transition-colors">
+                <a
+                  href="#contact"
+                  className="text-sm hover:text-white transition-colors"
+                >
                   Contact
                 </a>
               </li>
@@ -114,7 +119,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} MATANA. All rights reserved.
           </p>
           <p className="text-xs text-slate-600">
-            The employee value platform for modern companies.
+            The employee experience platform for modern companies.
           </p>
         </div>
       </div>

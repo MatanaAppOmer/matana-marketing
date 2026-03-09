@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const differentiators = [
   {
     label: "Purpose-built for EX",
@@ -77,74 +79,78 @@ export default function WhyMatana() {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Header */}
-        <div className="max-w-2xl mb-16">
-          <div className="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-full px-4 py-1.5 mb-6">
-            <div className="w-1.5 h-1.5 rounded-full bg-slate-500" />
-            <span className="text-slate-600 text-sm font-medium">
-              Why teams choose MATANA
-            </span>
+        <Reveal>
+          <div className="max-w-2xl mb-16">
+            <div className="inline-flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-full px-4 py-1.5 mb-6">
+              <div className="w-1.5 h-1.5 rounded-full bg-slate-500" />
+              <span className="text-slate-600 text-sm font-medium">
+                Why teams choose MATANA
+              </span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+              Different by design
+            </h2>
+            <p className="text-lg text-slate-500 leading-relaxed">
+              MATANA isn&apos;t an add-on to your HR stack. It&apos;s the platform
+              that finally puts employee experience at the center.
+            </p>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
-            Different by design
-          </h2>
-          <p className="text-lg text-slate-500 leading-relaxed">
-            MATANA isn&apos;t an add-on to your HR stack. It&apos;s the platform
-            that finally puts employee experience at the center.
-          </p>
-        </div>
+        </Reveal>
 
         {/* Cards */}
         <div className="grid lg:grid-cols-3 gap-6">
-          {differentiators.map((d) => (
-            <div
-              key={d.label}
-              className={`bg-white rounded-2xl p-8 border-2 transition-all hover:shadow-lg ${d.border}`}
-            >
-              {/* Icon */}
+          {differentiators.map((d, index) => (
+            <Reveal key={d.label} delay={index * 130}>
               <div
-                className={`w-12 h-12 rounded-2xl ${d.iconBg} ${d.iconColor} flex items-center justify-center mb-6`}
+                className={`bg-white rounded-2xl p-8 border-2 transition-all hover:shadow-xl hover:-translate-y-1 duration-200 ${d.border}`}
               >
-                {d.icon}
-              </div>
-
-              {/* Label */}
-              <span className={`text-xs font-bold uppercase tracking-widest ${d.iconColor} mb-3 block`}>
-                {d.label}
-              </span>
-
-              {/* Title */}
-              <h3 className="text-xl font-bold text-slate-900 mb-4 leading-snug">
-                {d.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-slate-500 text-sm leading-relaxed mb-6">
-                {d.desc}
-              </p>
-
-              {/* Highlight pill */}
-              <div
-                className={`inline-flex items-center gap-2 ${d.iconBg} rounded-xl px-4 py-2`}
-              >
-                <svg
-                  className={`w-3.5 h-3.5 ${d.iconColor}`}
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2.5}
+                {/* Icon */}
+                <div
+                  className={`w-12 h-12 rounded-2xl ${d.iconBg} ${d.iconColor} flex items-center justify-center mb-6`}
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span className={`text-xs font-semibold ${d.iconColor}`}>
-                  {d.highlight}
+                  {d.icon}
+                </div>
+
+                {/* Label */}
+                <span className={`text-xs font-bold uppercase tracking-widest ${d.iconColor} mb-3 block`}>
+                  {d.label}
                 </span>
+
+                {/* Title */}
+                <h3 className="text-xl font-bold text-slate-900 mb-4 leading-snug">
+                  {d.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-slate-500 text-sm leading-relaxed mb-6">
+                  {d.desc}
+                </p>
+
+                {/* Highlight pill */}
+                <div
+                  className={`inline-flex items-center gap-2 ${d.iconBg} rounded-xl px-4 py-2`}
+                >
+                  <svg
+                    className={`w-3.5 h-3.5 ${d.iconColor}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    strokeWidth={2.5}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                  <span className={`text-xs font-semibold ${d.iconColor}`}>
+                    {d.highlight}
+                  </span>
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

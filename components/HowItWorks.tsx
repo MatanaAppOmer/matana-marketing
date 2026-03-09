@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const steps = [
   {
     number: "01",
@@ -72,21 +74,23 @@ export default function HowItWorks() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 mb-6">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-            <span className="text-blue-700 text-sm font-medium">
-              Simple by design
-            </span>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-full px-4 py-1.5 mb-6">
+              <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+              <span className="text-blue-700 text-sm font-medium">
+                Simple by design
+              </span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+              How MATANA works
+            </h2>
+            <p className="text-lg text-slate-500 leading-relaxed">
+              Up and running in days, not months. No complex integrations. No
+              dedicated IT project.
+            </p>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
-            How MATANA works
-          </h2>
-          <p className="text-lg text-slate-500 leading-relaxed">
-            Up and running in days, not months. No complex integrations. No
-            dedicated IT project.
-          </p>
-        </div>
+        </Reveal>
 
         {/* Steps */}
         <div className="relative">
@@ -95,44 +99,46 @@ export default function HowItWorks() {
 
           <div className="grid lg:grid-cols-3 gap-8 lg:gap-6">
             {steps.map((step, index) => (
-              <div key={step.number} className="relative flex flex-col">
-                {/* Step number bubble */}
-                <div className="flex items-center gap-4 lg:flex-col lg:items-start mb-6">
-                  <div className="relative shrink-0">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-violet-500/20">
-                      {step.icon}
+              <Reveal key={step.number} delay={index * 120}>
+                <div className="relative flex flex-col">
+                  {/* Step icon + number bubble */}
+                  <div className="flex items-center gap-4 lg:flex-col lg:items-start mb-6">
+                    <div className="relative shrink-0">
+                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center text-white shadow-lg shadow-violet-500/20">
+                        {step.icon}
+                      </div>
+                      {/* Number badge */}
+                      <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white border-2 border-violet-200 flex items-center justify-center">
+                        <span className="text-[10px] font-bold text-violet-600">
+                          {index + 1}
+                        </span>
+                      </div>
                     </div>
-                    {/* Number badge */}
-                    <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white border-2 border-violet-200 flex items-center justify-center">
-                      <span className="text-[10px] font-bold text-violet-600">
-                        {index + 1}
-                      </span>
-                    </div>
+                    {/* Mobile step label */}
+                    <span className="lg:hidden text-xs font-bold text-violet-500 uppercase tracking-widest">
+                      Step {step.number}
+                    </span>
                   </div>
-                  {/* Mobile step label */}
-                  <span className="lg:hidden text-xs font-bold text-violet-500 uppercase tracking-widest">
-                    Step {step.number}
-                  </span>
-                </div>
 
-                {/* Content card */}
-                <div className="flex-1 bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-violet-200 hover:shadow-md transition-all">
-                  {/* Desktop step label */}
-                  <span className="hidden lg:block text-xs font-bold text-violet-500 uppercase tracking-widest mb-3">
-                    Step {step.number}
-                  </span>
-                  <h3 className="text-lg font-bold text-slate-900 mb-3 leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="text-slate-500 text-sm leading-relaxed mb-5">
-                    {step.desc}
-                  </p>
-                  <div className="flex items-center gap-2 text-xs font-medium text-violet-600 bg-violet-50 rounded-lg px-3 py-2 w-fit">
-                    <div className="w-1 h-1 rounded-full bg-violet-400" />
-                    {step.detail}
+                  {/* Content card */}
+                  <div className="flex-1 bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-violet-200 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                    {/* Desktop step label */}
+                    <span className="hidden lg:block text-xs font-bold text-violet-500 uppercase tracking-widest mb-3">
+                      Step {step.number}
+                    </span>
+                    <h3 className="text-lg font-bold text-slate-900 mb-3 leading-snug">
+                      {step.title}
+                    </h3>
+                    <p className="text-slate-500 text-sm leading-relaxed mb-5">
+                      {step.desc}
+                    </p>
+                    <div className="flex items-center gap-2 text-xs font-medium text-violet-600 bg-violet-50 rounded-lg px-3 py-2 w-fit">
+                      <div className="w-1 h-1 rounded-full bg-violet-400" />
+                      {step.detail}
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

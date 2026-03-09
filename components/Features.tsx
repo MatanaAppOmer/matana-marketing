@@ -1,8 +1,11 @@
+import Reveal from "@/components/Reveal";
+
 const features = [
   {
     title: "Gifts",
     desc: "Send personalized gifts to employees for birthdays, milestones, and special occasions — automated and thoughtful.",
     bg: "bg-violet-50",
+    border: "hover:border-violet-200",
     iconBg: "bg-violet-100",
     iconColor: "text-violet-600",
     icon: (
@@ -25,6 +28,7 @@ const features = [
     title: "Perks",
     desc: "Curate a perks catalog employees actually want — subscriptions, wellness, food, and more, all managed centrally.",
     bg: "bg-blue-50",
+    border: "hover:border-blue-200",
     iconBg: "bg-blue-100",
     iconColor: "text-blue-600",
     icon: (
@@ -47,6 +51,7 @@ const features = [
     title: "Events",
     desc: "Plan, publish, and manage company events. Employees RSVP, get reminders, and HR gets full attendance visibility.",
     bg: "bg-emerald-50",
+    border: "hover:border-emerald-200",
     iconBg: "bg-emerald-100",
     iconColor: "text-emerald-600",
     icon: (
@@ -69,6 +74,7 @@ const features = [
     title: "Clubs",
     desc: "Let employees connect around shared interests. HR creates clubs, employees join — community building, simplified.",
     bg: "bg-orange-50",
+    border: "hover:border-orange-200",
     iconBg: "bg-orange-100",
     iconColor: "text-orange-600",
     icon: (
@@ -91,6 +97,7 @@ const features = [
     title: "Employee Wallet",
     desc: "Every employee gets a personal wallet funded by the company. They choose how to use it — fully flexible.",
     bg: "bg-indigo-50",
+    border: "hover:border-indigo-200",
     iconBg: "bg-indigo-100",
     iconColor: "text-indigo-600",
     icon: (
@@ -118,6 +125,7 @@ const features = [
     title: "HR Dashboard",
     desc: "A powerful, clean dashboard for HR and EX teams to manage everything — employees, budgets, engagement, and reporting.",
     bg: "bg-rose-50",
+    border: "hover:border-rose-200",
     iconBg: "bg-rose-100",
     iconColor: "text-rose-600",
     icon: (
@@ -142,35 +150,38 @@ export default function Features() {
   return (
     <section className="py-24 bg-white" id="features">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
-            Everything related to employee value{" "}
-            <span className="bg-gradient-to-r from-violet-600 to-blue-600 bg-clip-text text-transparent">
-              in one place
-            </span>
-          </h2>
-          <p className="text-lg text-slate-500 leading-relaxed">
-            From gifts and perks to events and budgets — MATANA brings together
-            every touchpoint of the employee experience.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+              Everything related to employee value{" "}
+              <span className="bg-gradient-to-r from-violet-600 to-blue-600 bg-clip-text text-transparent">
+                in one place
+              </span>
+            </h2>
+            <p className="text-lg text-slate-500 leading-relaxed">
+              From gifts and perks to events and budgets — MATANA brings together
+              every touchpoint of the employee experience.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {features.map((f) => (
-            <div
-              key={f.title}
-              className={`${f.bg} rounded-2xl p-7 border border-transparent hover:shadow-md transition-shadow group`}
-            >
+          {features.map((f, index) => (
+            <Reveal key={f.title} delay={index * 70}>
               <div
-                className={`w-12 h-12 rounded-2xl ${f.iconBg} ${f.iconColor} flex items-center justify-center mb-5`}
+                className={`${f.bg} rounded-2xl p-7 border border-transparent ${f.border} hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200`}
               >
-                {f.icon}
+                <div
+                  className={`w-12 h-12 rounded-2xl ${f.iconBg} ${f.iconColor} flex items-center justify-center mb-5`}
+                >
+                  {f.icon}
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mb-2.5">
+                  {f.title}
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed">{f.desc}</p>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2.5">
-                {f.title}
-              </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">{f.desc}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -1,3 +1,5 @@
+import Reveal from "@/components/Reveal";
+
 const problems = [
   {
     icon: (
@@ -18,7 +20,6 @@ const problems = [
     title: "Fragmented Systems",
     desc: "Gifts on one platform, perks on another, events tracked in spreadsheets. Nothing talks to each other.",
     accent: "bg-red-50 text-red-500 border-red-100",
-    badge: "bg-red-100 text-red-700",
   },
   {
     icon: (
@@ -39,7 +40,6 @@ const problems = [
     title: "Manual Work",
     desc: "HR teams spend hours on admin, tracking budgets, chasing approvals, and sending reminders manually.",
     accent: "bg-orange-50 text-orange-500 border-orange-100",
-    badge: "bg-orange-100 text-orange-700",
   },
   {
     icon: (
@@ -60,7 +60,6 @@ const problems = [
     title: "Poor Employee Experience",
     desc: "For employees, the experience feels confusing, limited, and forgettable — so engagement stays low.",
     accent: "bg-slate-100 text-slate-500 border-slate-200",
-    badge: "bg-slate-200 text-slate-600",
   },
 ];
 
@@ -68,39 +67,40 @@ export default function Problem() {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-16">
-          <div className="inline-flex items-center gap-2 bg-red-50 border border-red-200 rounded-full px-4 py-1.5 mb-6">
-            <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
-            <span className="text-red-700 text-sm font-medium">
-              The Problem
-            </span>
+        <Reveal>
+          <div className="max-w-2xl mb-16">
+            <div className="inline-flex items-center gap-2 bg-red-50 border border-red-200 rounded-full px-4 py-1.5 mb-6">
+              <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+              <span className="text-red-700 text-sm font-medium">
+                The Problem
+              </span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+              Employee value is scattered
+            </h2>
+            <p className="text-lg text-slate-500 leading-relaxed">
+              Employee experience and HR teams manage perks, budgets, gifts, and
+              benefits across disconnected tools. For employees, the experience
+              feels confusing, limited, and forgettable.
+            </p>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
-            Employee value is scattered
-          </h2>
-          <p className="text-lg text-slate-500 leading-relaxed">
-            Employee experience and HR teams manage perks, budgets, gifts, and
-            benefits across disconnected tools. For employees, the experience
-            feels confusing, limited, and forgettable.
-          </p>
-        </div>
+        </Reveal>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {problems.map((p) => (
-            <div
-              key={p.title}
-              className="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-md transition-shadow"
-            >
-              <div
-                className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-5 ${p.accent}`}
-              >
-                {p.icon}
+          {problems.map((p, index) => (
+            <Reveal key={p.title} delay={index * 110}>
+              <div className="bg-white rounded-2xl border border-slate-200 p-7 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                <div
+                  className={`w-12 h-12 rounded-2xl border flex items-center justify-center mb-5 ${p.accent}`}
+                >
+                  {p.icon}
+                </div>
+                <h3 className="text-lg font-bold text-slate-900 mb-3">
+                  {p.title}
+                </h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{p.desc}</p>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-3">
-                {p.title}
-              </h3>
-              <p className="text-slate-500 text-sm leading-relaxed">{p.desc}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
