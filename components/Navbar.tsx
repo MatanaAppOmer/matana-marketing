@@ -46,6 +46,8 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <a
               href="https://dashboard.matana-il.com/dashboard"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden sm:block text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors"
             >
               Sign in
