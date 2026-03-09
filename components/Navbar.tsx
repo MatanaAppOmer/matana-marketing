@@ -45,7 +45,7 @@ export default function Navbar() {
           {/* CTA */}
           <div className="flex items-center gap-3">
             <a
-              href="#contact"
+              href="https://dashboard.matana-il.com/dashboard"
               className="hidden sm:block text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors"
             >
               Sign in
