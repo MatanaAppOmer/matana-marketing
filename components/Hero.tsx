@@ -2,17 +2,13 @@ import { DashboardFrame, PhoneFrame } from "@/components/ProductShot";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-white pt-24 pb-20 lg:pt-32 lg:pb-32">
+    <section className="relative overflow-hidden bg-white pt-24 pb-20 lg:pt-32 lg:pb-28">
 
-      {/* ── Premium background glow system ───────────────────────────────── */}
+      {/* ── Background glow ───────────────────────────────────────────────── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
-        {/* Ambient left accent */}
         <div className="absolute -top-48 -left-48 w-[680px] h-[680px] rounded-full bg-violet-200/25 blur-[110px]" />
-        {/* Main halo — centred behind the product visual (right half) */}
         <div className="absolute -top-32 right-0 w-[900px] h-[900px] translate-x-1/4 rounded-full bg-violet-300/18 blur-[130px]" />
-        {/* Secondary blue accent within product zone */}
         <div className="absolute top-1/3 right-[8%] w-[520px] h-[520px] rounded-full bg-blue-300/16 blur-[100px]" />
-        {/* Floor separator */}
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
       </div>
 
@@ -33,36 +29,31 @@ export default function Hero() {
               </span>
             </div>
 
-            {/* Headline */}
+            {/* Headline — pain-driven, keep as-is */}
             <h1
-              className="text-5xl lg:text-[3.75rem] font-bold text-slate-900 tracking-tight leading-[1.07] mb-6 anim-fade-in-up"
+              className="text-5xl lg:text-[3.5rem] font-bold text-slate-900 tracking-tight leading-[1.08] mb-6 anim-fade-in-up"
               style={{ animationDelay: '80ms' }}
             >
-              The Employee{" "}
+              Stop running employee experience{" "}
               <span className="bg-gradient-to-r from-violet-600 to-blue-600 bg-clip-text text-transparent">
-                Experience
-              </span>{" "}
-              Platform
+                from spreadsheets
+              </span>
             </h1>
 
-            {/* Lead */}
+            {/* Subheadline — explicit product description */}
             <p
-              className="text-lg lg:text-xl text-slate-600 font-medium mb-4 leading-relaxed anim-fade-in-up"
+              className="text-lg lg:text-xl text-slate-700 font-medium mb-3 leading-relaxed anim-fade-in-up"
               style={{ animationDelay: '180ms' }}
             >
-              Managed by HR and EX teams.
-              <br className="hidden sm:block" />
-              Loved by every employee.
+              Manage perks, gifts, events, and employee budgets from one connected dashboard — with a mobile app every employee actually opens.
             </p>
 
-            {/* Body */}
+            {/* Body — who it's for + the replacement value */}
             <p
               className="text-base text-slate-500 mb-10 leading-relaxed anim-fade-in-up"
               style={{ animationDelay: '260ms' }}
             >
-              One platform that brings together gifts, perks, events, clubs, and
-              budget management — with a powerful dashboard for HR teams and a
-              beautiful mobile app for every employee.
+              Built for HR and Employee Experience teams at companies of 50–350 people who are ready to replace scattered tools with one system that works.
             </p>
 
             {/* CTAs */}
@@ -79,17 +70,27 @@ export default function Hero() {
               </a>
               {/* Secondary */}
               <a
-                href="#how-it-works"
+                href="#pilot"
                 className="inline-flex items-center justify-center gap-2 bg-white text-slate-700 font-semibold px-7 py-3.5 rounded-xl border border-slate-200 hover:border-violet-300 hover:bg-violet-50/50 hover:text-violet-700 transition-all text-base"
               >
-                See How It Works
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                >
+                Start a Pilot
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+
+            {/* Tertiary link */}
+            <div
+              className="mt-4 anim-fade-in-up"
+              style={{ animationDelay: '380ms' }}
+            >
+              <a
+                href="#how-it-works"
+                className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-violet-600 transition-colors"
+              >
+                See how it works
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                 </svg>
               </a>
@@ -108,9 +109,7 @@ export default function Hero() {
               </div>
               <p className="text-sm text-slate-500">
                 Trusted by{" "}
-                <span className="font-semibold text-slate-700">
-                  HR &amp; EX teams
-                </span>{" "}
+                <span className="font-semibold text-slate-700">HR &amp; EX teams</span>{" "}
                 at growing companies
               </p>
             </div>
@@ -124,7 +123,6 @@ export default function Hero() {
           >
             {/* Gradient backdrop */}
             <div className="absolute inset-0 bg-gradient-to-br from-violet-50 via-blue-50/60 to-slate-50 rounded-3xl border border-slate-200/80 pointer-events-none" />
-            {/* Inner highlight rim — premium gloss feel */}
             <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/80 pointer-events-none" />
 
             <div className="relative p-4 sm:p-5 pb-14">
@@ -152,15 +150,19 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating engagement pill */}
-            <div className="absolute bottom-5 left-5 flex items-center gap-2.5 bg-white/95 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg border border-slate-200/80">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              <span className="text-xs font-semibold text-slate-700">
-                92% average engagement rate
-              </span>
+            {/* Floating label pills */}
+            <div className="absolute bottom-5 left-5 flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-2 bg-white/95 backdrop-blur-sm rounded-full px-3.5 py-1.5 shadow-lg border border-slate-200/80">
+                <div className="w-2 h-2 rounded-full bg-gradient-to-br from-violet-500 to-blue-500 shrink-0" />
+                <span className="text-xs font-semibold text-slate-700">HR Dashboard</span>
+              </div>
+              <div className="flex items-center gap-2 bg-white/95 backdrop-blur-sm rounded-full px-3.5 py-1.5 shadow-lg border border-slate-200/80">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                </span>
+                <span className="text-xs font-semibold text-slate-700">Employee App</span>
+              </div>
             </div>
 
           </div>

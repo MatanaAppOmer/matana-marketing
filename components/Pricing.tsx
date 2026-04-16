@@ -49,12 +49,18 @@ export default function Pricing() {
         {/* Header */}
         <Reveal>
           <div className="text-center max-w-xl mx-auto mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-5">
+            <div className="inline-flex items-center gap-2 bg-violet-50 border border-violet-200 rounded-full px-4 py-1.5 mb-6">
+              <div className="w-1.5 h-1.5 rounded-full bg-violet-500" />
+              <span className="text-violet-700 text-sm font-medium">Pricing</span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-4">
               Simple pricing for growing companies
             </h2>
+            <p className="text-base text-violet-700 font-medium mb-3">
+              Start small, validate value quickly, and scale with your company.
+            </p>
             <p className="text-lg text-slate-500 leading-relaxed">
-              One plan. Everything included. Predictable monthly cost with no
-              surprises.
+              One plan. Everything included. Predictable monthly cost with no surprises.
             </p>
           </div>
         </Reveal>
