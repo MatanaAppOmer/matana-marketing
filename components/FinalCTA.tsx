@@ -1,4 +1,6 @@
 import Reveal from "@/components/Reveal";
+import PilotButton from "@/components/PilotButton";
+import { INTRO_CALL_URL } from "@/lib/cta";
 
 export default function FinalCTA() {
   return (
@@ -36,19 +38,14 @@ export default function FinalCTA() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            {/* Primary */}
+            <PilotButton variant="white" size="lg">
+              Start a free pilot
+            </PilotButton>
             <a
-              href="mailto:support@matana-il.com"
-              className="inline-flex items-center justify-center bg-white text-violet-700 font-bold px-9 py-4 rounded-xl hover:brightness-105 hover:shadow-2xl transition-all text-base shadow-xl shadow-black/20"
-            >
-              Book a Demo
-            </a>
-            {/* Secondary */}
-            <a
-              href="#pilot"
+              href={INTRO_CALL_URL}
               className="inline-flex items-center justify-center gap-2 bg-transparent text-white font-semibold px-9 py-4 rounded-xl border-2 border-white/50 hover:border-white hover:bg-white/10 transition-all text-base"
             >
-              Start a Pilot
+              Book a quick intro
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>

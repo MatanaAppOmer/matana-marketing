@@ -1,0 +1,310 @@
+'use client';
+
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+
+// TODO: Connect to backend/API/email service on form submit.
+// Recommended integrations:
+//   - Custom API route: POST /api/leads  (create app/api/leads/route.ts)
+//   - Resend / SendGrid for email notification
+//   - HubSpot / Pipedrive for CRM ingestion
+// Replace the console.log in handleSubmit() below.
+
+const COMPANY_SIZES = ['1–50', '51–150', '151–350', '350+'] as const;
+
+interface FormValues {
+  fullName: string;
+  workEmail: string;
+  companyName: string;
+  role: string;
+  companySize: string;
+  improvements: string;
+}
+
+type FormErrors = Partial<Record<keyof FormValues, string>>;
+
+const INITIAL: FormValues = {
+  fullName: '',
+  workEmail: '',
+  companyName: '',
+  role: '',
+  companySize: '',
+  improvements: '',
+};
+
+function validate(v: FormValues): FormErrors {
+  const e: FormErrors = {};
+  if (!v.fullName.trim())    e.fullName    = 'Required';
+  if (!v.workEmail.trim())   e.workEmail   = 'Required';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.workEmail))
+                              e.workEmail   = 'Enter a valid work email';
+  if (!v.companyName.trim()) e.companyName = 'Required';
+  if (!v.role.trim())        e.role        = 'Required';
+  if (!v.companySize)        e.companySize = 'Please select a size';
+  return e;
+}
+
+export default function PilotFormModal() {
+  const [open,      setOpen]      = useState(false);
+  const [values,    setValues]    = useState<FormValues>(INITIAL);
+  const [errors,    setErrors]    = useState<FormErrors>({});
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    function onOpen() { setOpen(true); }
+    window.addEventListener('open-pilot-form', onOpen);
+    return () => window.removeEventListener('open-pilot-form', onOpen);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open]);
+
+  function close() {
+    setOpen(false);
+    setTimeout(() => {
+      setValues(INITIAL);
+      setErrors({});
+      setSubmitted(false);
+    }, 250);
+  }
+
+  function set(key: keyof FormValues, val: string) {
+    setValues(v => ({ ...v, [key]: val }));
+    if (errors[key]) setErrors(e => ({ ...e, [key]: undefined }));
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    const errs = validate(values);
+    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+
+    // TODO: replace with real API call, e.g.:
+    // await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) });
+    console.log('[PilotForm] Lead submitted:', values);
+    setSubmitted(true);
+  }
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4">
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+        onClick={close}
+        aria-hidden="true"
+      />
+
+      {/* Dialog */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pilot-form-title"
+        className="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[95vh] overflow-y-auto"
+      >
+        {/* Top accent */}
+        <div className="h-1 bg-gradient-to-r from-violet-600 to-blue-600 rounded-t-3xl sm:rounded-t-3xl shrink-0" />
+
+        {/* Close */}
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Close"
+          className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors text-slate-400 hover:text-slate-700"
+        >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div className="p-7 sm:p-9">
+          {submitted
+            ? <SuccessView onClose={close} />
+            : <FormView values={values} errors={errors} set={set} onSubmit={handleSubmit} />
+          }
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Success state ───────────────────────────────────────────────────────────
+
+function SuccessView({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="text-center py-6">
+      <div className="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-5">
+        <svg className="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 className="text-xl font-bold text-slate-900 mb-2">You&apos;re all set!</h3>
+      <p className="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto mb-7">
+        Thanks — we&apos;ll be in touch soon to set up your pilot.
+      </p>
+      <button
+        type="button"
+        onClick={onClose}
+        className="inline-flex items-center justify-center bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold px-6 py-2.5 rounded-xl hover:brightness-110 transition-all text-sm"
+      >
+        Close
+      </button>
+    </div>
+  );
+}
+
+// ── Form ───────────────────────────────────────────────────────────────────
+
+function FormView({
+  values, errors, set, onSubmit,
+}: {
+  values: FormValues;
+  errors: FormErrors;
+  set: (key: keyof FormValues, val: string) => void;
+  onSubmit: (e: FormEvent) => void;
+}) {
+  return (
+    <>
+      <div className="mb-7">
+        <div className="inline-flex items-center gap-2 bg-violet-50 border border-violet-200 rounded-full px-3.5 py-1 mb-4">
+          <div className="w-1.5 h-1.5 rounded-full bg-violet-500" />
+          <span className="text-violet-700 text-xs font-semibold">Free Pilot</span>
+        </div>
+        <h2 id="pilot-form-title" className="text-2xl font-bold text-slate-900 mb-2 leading-snug">
+          Let&apos;s set up MATANA for your company
+        </h2>
+        <p className="text-sm text-slate-500 leading-relaxed">
+          Tell us a bit about your team and we&apos;ll help you launch a simple pilot — no commitment.
+        </p>
+      </div>
+
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Field label="Full name" error={errors.fullName} required>
+            <input
+              type="text"
+              placeholder="Sarah Chen"
+              value={values.fullName}
+              onChange={e => set('fullName', e.target.value)}
+              className={inputCls(!!errors.fullName)}
+            />
+          </Field>
+          <Field label="Work email" error={errors.workEmail} required>
+            <input
+              type="email"
+              placeholder="sarah@company.com"
+              value={values.workEmail}
+              onChange={e => set('workEmail', e.target.value)}
+              className={inputCls(!!errors.workEmail)}
+            />
+          </Field>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          <Field label="Company name" error={errors.companyName} required>
+            <input
+              type="text"
+              placeholder="Acme Corp"
+              value={values.companyName}
+              onChange={e => set('companyName', e.target.value)}
+              className={inputCls(!!errors.companyName)}
+            />
+          </Field>
+          <Field label="Your role / title" error={errors.role} required>
+            <input
+              type="text"
+              placeholder="HR Manager"
+              value={values.role}
+              onChange={e => set('role', e.target.value)}
+              className={inputCls(!!errors.role)}
+            />
+          </Field>
+        </div>
+
+        <Field label="Company size" error={errors.companySize} required>
+          <div className="grid grid-cols-4 gap-2 mt-0.5">
+            {COMPANY_SIZES.map(s => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => set('companySize', s)}
+                className={[
+                  'py-2.5 text-sm font-semibold rounded-xl border transition-all',
+                  values.companySize === s
+                    ? 'bg-gradient-to-r from-violet-600 to-blue-600 text-white border-transparent shadow-sm'
+                    : errors.companySize
+                      ? 'bg-red-50 text-slate-600 border-red-200 hover:border-violet-300'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-violet-300 hover:text-violet-700',
+                ].join(' ')}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </Field>
+
+        <Field label="What are you looking to improve?" hint="Optional">
+          <textarea
+            placeholder="e.g. employee gifting, perks program, event management…"
+            value={values.improvements}
+            onChange={e => set('improvements', e.target.value)}
+            rows={3}
+            className={`${inputCls(false)} resize-none`}
+          />
+        </Field>
+
+        <button
+          type="submit"
+          className="w-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold py-3.5 rounded-xl hover:brightness-110 transition-all shadow-lg shadow-violet-500/25 text-base mt-2"
+        >
+          Start my free pilot →
+        </button>
+
+        <p className="text-center text-xs text-slate-400">
+          No commitment. We&apos;ll reach out within 24 hours.
+        </p>
+      </form>
+    </>
+  );
+}
+
+// ── Helpers ─────────────────────────────────────────────────────────────────
+
+function Field({
+  label, error, hint, required, children,
+}: {
+  label: string;
+  error?: string;
+  hint?: string;
+  required?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <div className="flex items-center justify-between mb-1.5">
+        <label className="text-sm font-medium text-slate-700">
+          {label}
+          {required && <span className="text-violet-500 ml-0.5">*</span>}
+        </label>
+        {error
+          ? <span className="text-xs text-red-500">{error}</span>
+          : hint && <span className="text-xs text-slate-400">{hint}</span>
+        }
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function inputCls(hasError: boolean) {
+  return [
+    'w-full px-3.5 py-2.5 text-sm rounded-xl border transition-all',
+    'text-slate-900 placeholder:text-slate-400',
+    'focus:outline-none focus:ring-2 focus:border-transparent',
+    hasError
+      ? 'border-red-300 bg-red-50 focus:ring-red-300'
+      : 'border-slate-200 bg-white focus:ring-violet-300',
+  ].join(' ');
+}

@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import PilotButton from "@/components/PilotButton";
 
 const steps = [
   {
@@ -57,12 +58,12 @@ export default function HowItWorks() {
         {/* Steps */}
         <div className="relative">
           {/* Connector line — desktop only */}
-          <div className="hidden lg:block absolute top-9 left-[calc(16.67%+2.5rem)] right-[calc(16.67%+2.5rem)] h-px bg-gradient-to-r from-violet-200 via-blue-200 to-violet-200" />
+          <div className="hidden lg:block absolute top-9 left-[16.67%] right-[16.67%] h-0.5 bg-gradient-to-r from-violet-400 via-blue-400 to-violet-400 opacity-40 rounded-full" />
 
           <div className="grid lg:grid-cols-3 gap-6">
             {steps.map((step, index) => (
               <Reveal key={step.number} delay={index * 110}>
-                <div className="flex flex-col items-start">
+                <div className="flex flex-col items-center">
 
                   {/* Icon bubble */}
                   <div className="relative mb-6">
@@ -89,15 +90,12 @@ export default function HowItWorks() {
         {/* Inline CTA nudge */}
         <Reveal delay={300}>
           <div className="text-center mt-12">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-violet-600 hover:text-violet-700 transition-colors"
-            >
-              Book a demo to see it live
+            <PilotButton variant="text" size="sm" className="gap-1.5">
+              See it live — start a free pilot
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
-            </a>
+            </PilotButton>
           </div>
         </Reveal>
 

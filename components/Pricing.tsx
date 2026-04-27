@@ -1,4 +1,6 @@
 import Reveal from "@/components/Reveal";
+import PilotButton from "@/components/PilotButton";
+import { INTRO_CALL_URL } from "@/lib/cta";
 
 const featureGroups = [
   {
@@ -130,12 +132,9 @@ export default function Pricing() {
                 </div>
 
                 {/* CTA */}
-                <a
-                  href="#contact"
-                  className="block w-full text-center bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold py-4 rounded-xl hover:brightness-110 transition-all text-base shadow-lg shadow-violet-500/20"
-                >
-                  Book a Demo
-                </a>
+                <PilotButton className="w-full justify-center">
+                  Start a free pilot
+                </PilotButton>
               </div>
             </div>
 
@@ -180,7 +179,7 @@ export default function Pricing() {
                   more.
                 </p>
                 <a
-                  href="mailto:support@matana-il.com"
+                  href={INTRO_CALL_URL}
                   className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 transition-colors rounded-xl px-5 py-3 border border-white/20"
                 >
                   Contact Sales

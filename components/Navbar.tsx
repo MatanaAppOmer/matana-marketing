@@ -1,4 +1,5 @@
 import Image from "next/image";
+import PilotButton from "@/components/PilotButton";
 
 export default function Navbar() {
   return (
@@ -75,12 +76,9 @@ export default function Navbar() {
             </div>
 
             {/* Primary CTA — highest visual weight */}
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center bg-gradient-to-r from-violet-600 to-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:brightness-110 transition-all shadow-sm shadow-violet-500/20"
-            >
-              Book a Demo
-            </a>
+            <PilotButton size="sm">
+              Start a free pilot
+            </PilotButton>
           </div>
 
         </div>

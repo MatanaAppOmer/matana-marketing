@@ -60,7 +60,7 @@ export default function Footer() {
                   href="#contact"
                   className="text-sm hover:text-white transition-colors"
                 >
-                  Book a Demo
+                  Start a free pilot
                 </a>
               </li>
             </ul>
@@ -72,7 +72,8 @@ export default function Footer() {
               Contact
             </div>
             <ul className="space-y-3">
-              <li>
+              <li className="flex flex-col gap-0.5">
+                <span className="text-xs text-slate-600">For existing users:</span>
                 <a
                   href="mailto:support@matana-il.com"
                   className="text-sm hover:text-white transition-colors flex items-center gap-2"
@@ -99,14 +100,6 @@ export default function Footer() {
                   className="text-sm hover:text-white transition-colors"
                 >
                   Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="text-sm hover:text-white transition-colors"
-                >
-                  Contact
                 </a>
               </li>
             </ul>

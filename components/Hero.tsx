@@ -1,4 +1,6 @@
 import { DashboardFrame, PhoneFrame } from "@/components/ProductShot";
+import PilotButton from "@/components/PilotButton";
+import { INTRO_CALL_URL } from "@/lib/cta";
 
 export default function Hero() {
   return (
@@ -61,19 +63,12 @@ export default function Hero() {
               className="flex flex-col sm:flex-row gap-3.5 anim-fade-in-up"
               style={{ animationDelay: '340ms' }}
             >
-              {/* Primary */}
+              <PilotButton>Start a free pilot</PilotButton>
               <a
-                href="#contact"
-                className="inline-flex items-center justify-center bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold px-7 py-3.5 rounded-xl hover:brightness-110 transition-all shadow-lg shadow-violet-500/25 text-base"
-              >
-                Book a Demo
-              </a>
-              {/* Secondary */}
-              <a
-                href="#pilot"
+                href={INTRO_CALL_URL}
                 className="inline-flex items-center justify-center gap-2 bg-white text-slate-700 font-semibold px-7 py-3.5 rounded-xl border border-slate-200 hover:border-violet-300 hover:bg-violet-50/50 hover:text-violet-700 transition-all text-base"
               >
-                Start a Pilot
+                Book a quick intro
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>

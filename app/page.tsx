@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProofStrip from "@/components/ProofStrip";
-import WhoItsFor from "@/components/WhoItsFor";
 import Trust from "@/components/Trust";
 import Problem from "@/components/Problem";
 import BeforeAfter from "@/components/BeforeAfter";
@@ -15,6 +14,7 @@ import Pilot from "@/components/Pilot";
 import Pricing from "@/components/Pricing";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
+import PilotFormModal from "@/components/PilotFormModal";
 
 export default function Home() {
   return (
@@ -22,7 +22,6 @@ export default function Home() {
       <Navbar />
       <Hero />
       <ProofStrip />
-      <WhoItsFor />
       <Trust />
       <Problem />
       <BeforeAfter />
@@ -36,6 +35,7 @@ export default function Home() {
       <Pricing />
       <FinalCTA />
       <Footer />
+      <PilotFormModal />
     </main>
   );
 }

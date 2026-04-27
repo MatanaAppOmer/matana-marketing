@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import PilotButton from "@/components/PilotButton";
 
 const steps = [
   {
@@ -68,15 +69,12 @@ export default function Pilot() {
                 ))}
               </ul>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold px-8 py-4 rounded-xl hover:brightness-110 transition-all shadow-lg shadow-violet-500/25 text-base"
-              >
-                Start a Pilot
+              <PilotButton className="gap-2">
+                Start a free pilot
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
-              </a>
+              </PilotButton>
             </div>
           </Reveal>
 
