@@ -99,29 +99,30 @@ export default function PilotFormModal() {
         aria-hidden="true"
       />
 
-      {/* Dialog */}
+      {/* Dialog — flex column so header stays fixed while body scrolls */}
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="pilot-form-title"
-        className="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[95vh] overflow-y-auto"
+        className="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[95vh] flex flex-col"
       >
-        {/* Top accent */}
-        <div className="h-1 bg-gradient-to-r from-violet-600 to-blue-600 rounded-t-3xl sm:rounded-t-3xl shrink-0" />
+        {/* Non-scrolling header: gradient bar + close button */}
+        <div className="relative shrink-0 flex items-center justify-end px-4 pt-3 pb-1">
+          <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-violet-600 to-blue-600 rounded-t-3xl sm:rounded-t-3xl" />
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Close"
+            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors text-slate-400 hover:text-slate-700"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
 
-        {/* Close */}
-        <button
-          type="button"
-          onClick={close}
-          aria-label="Close"
-          className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors text-slate-400 hover:text-slate-700"
-        >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-
-        <div className="p-7 sm:p-9">
+        {/* Scrollable body */}
+        <div className="overflow-y-auto flex-1 px-7 sm:px-9 pb-7 sm:pb-9 pt-4">
           {submitted
             ? <SuccessView onClose={close} />
             : <FormView values={values} errors={errors} set={set} onSubmit={handleSubmit} />
