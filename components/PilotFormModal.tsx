@@ -47,10 +47,12 @@ function validate(v: FormValues): FormErrors {
 }
 
 export default function PilotFormModal() {
-  const [open,      setOpen]      = useState(false);
-  const [values,    setValues]    = useState<FormValues>(INITIAL);
-  const [errors,    setErrors]    = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [open,        setOpen]        = useState(false);
+  const [values,      setValues]      = useState<FormValues>(INITIAL);
+  const [errors,      setErrors]      = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitting,  setSubmitting]  = useState(false);
+  const [submitted,   setSubmitted]   = useState(false);
 
   useEffect(() => {
     function onOpen() { setOpen(true); }
@@ -68,6 +70,8 @@ export default function PilotFormModal() {
     setTimeout(() => {
       setValues(INITIAL);
       setErrors({});
+      setSubmitError(null);
+      setSubmitting(false);
       setSubmitted(false);
     }, 250);
   }
@@ -81,6 +85,9 @@ export default function PilotFormModal() {
     e.preventDefault();
     const errs = validate(values);
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+
+    setSubmitting(true);
+    setSubmitError(null);
 
     try {
       const res = await fetch('https://backend.matana-il.com/public/pilot-leads', {
@@ -97,12 +104,14 @@ export default function PilotFormModal() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setErrors({ workEmail: (data as { message?: string }).message ?? 'Something went wrong. Please try again.' });
+        setSubmitError((data as { message?: string }).message ?? 'Something went wrong. Please try again.');
         return;
       }
       setSubmitted(true);
     } catch {
-      setErrors({ workEmail: 'Could not submit. Please check your connection and try again.' });
+      setSubmitError('Could not submit. Please check your connection and try again.');
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -143,7 +152,7 @@ export default function PilotFormModal() {
         <div className="overflow-y-auto flex-1 px-7 sm:px-9 pb-7 sm:pb-9 pt-4">
           {submitted
             ? <SuccessView onClose={close} />
-            : <FormView values={values} errors={errors} set={set} onSubmit={handleSubmit} />
+            : <FormView values={values} errors={errors} submitError={submitError} submitting={submitting} set={set} onSubmit={handleSubmit} />
           }
         </div>
       </div>
@@ -189,10 +198,12 @@ function SuccessView({ onClose }: { onClose: () => void }) {
 // ── Form ───────────────────────────────────────────────────────────────────
 
 function FormView({
-  values, errors, set, onSubmit,
+  values, errors, submitError, submitting, set, onSubmit,
 }: {
   values: FormValues;
   errors: FormErrors;
+  submitError: string | null;
+  submitting: boolean;
   set: (key: keyof FormValues, val: string) => void;
   onSubmit: (e: SubmitEvent) => void;
 }) {
@@ -287,11 +298,21 @@ function FormView({
           />
         </Field>
 
+        {submitError && (
+          <div className="flex items-start gap-2.5 bg-red-50 border border-red-200 text-red-700 text-sm rounded-xl px-4 py-3">
+            <svg className="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            {submitError}
+          </div>
+        )}
+
         <button
           type="submit"
-          className="w-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold py-3.5 rounded-xl hover:brightness-110 transition-all shadow-lg shadow-violet-500/25 text-base mt-2"
+          disabled={submitting}
+          className="w-full bg-gradient-to-r from-violet-600 to-blue-600 text-white font-semibold py-3.5 rounded-xl hover:brightness-110 transition-all shadow-lg shadow-violet-500/25 text-base mt-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          Start my free pilot →
+          {submitting ? 'Sending…' : 'Start my free pilot →'}
         </button>
 
         <p className="text-center text-xs text-slate-400">
