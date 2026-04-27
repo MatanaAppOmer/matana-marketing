@@ -77,15 +77,33 @@ export default function PilotFormModal() {
     if (errors[key]) setErrors(e => ({ ...e, [key]: undefined }));
   }
 
-  function handleSubmit(e: SubmitEvent) {
+  async function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
     const errs = validate(values);
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
 
-    // TODO: replace with real API call, e.g.:
-    // await fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) });
-    console.log('[PilotForm] Lead submitted:', values);
-    setSubmitted(true);
+    try {
+      const res = await fetch('https://backend.matana-il.com/public/pilot-leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName:        values.fullName,
+          workEmail:       values.workEmail,
+          companyName:     values.companyName,
+          role:            values.role,
+          companySize:     values.companySize,
+          improvementGoal: values.improvements || undefined,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setErrors({ workEmail: (data as { message?: string }).message ?? 'Something went wrong. Please try again.' });
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setErrors({ workEmail: 'Could not submit. Please check your connection and try again.' });
+    }
   }
 
   if (!open) return null;
