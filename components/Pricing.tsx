@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import PilotButton from "@/components/PilotButton";
+import IntroLink from "@/components/IntroLink";
 import { INTRO_CALL_URL } from "@/lib/cta";
 
 const featureGroups = [
@@ -132,7 +133,7 @@ export default function Pricing() {
                 </div>
 
                 {/* CTA */}
-                <PilotButton className="w-full justify-center">
+                <PilotButton className="w-full justify-center" analyticsLocation="pricing">
                   Start a free pilot
                 </PilotButton>
               </div>
@@ -178,11 +179,13 @@ export default function Pricing() {
                   Custom pricing, dedicated support, SSO, advanced reporting, and
                   more.
                 </p>
-                <a
+                <IntroLink
                   href={INTRO_CALL_URL}
+                  location="pricing_enterprise"
+                  aria-label="Book a quick intro call with MATANA for enterprise pricing"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-white/10 hover:bg-white/20 transition-colors rounded-xl px-5 py-3 border border-white/20"
                 >
-                  Contact Sales
+                  Book a quick intro
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -192,7 +195,7 @@ export default function Pricing() {
                   >
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
-                </a>
+                </IntroLink>
               </div>
 
               {/* Trust line */}

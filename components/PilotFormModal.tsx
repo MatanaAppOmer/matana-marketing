@@ -1,6 +1,9 @@
 'use client';
 
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { INTRO_CALL_URL } from '@/lib/cta';
+
+type SubmitEvent = { preventDefault(): void };
 
 // TODO: Connect to backend/API/email service on form submit.
 // Recommended integrations:
@@ -74,7 +77,7 @@ export default function PilotFormModal() {
     if (errors[key]) setErrors(e => ({ ...e, [key]: undefined }));
   }
 
-  function handleSubmit(e: FormEvent) {
+  function handleSubmit(e: SubmitEvent) {
     e.preventDefault();
     const errs = validate(values);
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
@@ -139,9 +142,9 @@ function SuccessView({ onClose }: { onClose: () => void }) {
           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
         </svg>
       </div>
-      <h3 className="text-xl font-bold text-slate-900 mb-2">You&apos;re all set!</h3>
+      <h3 className="text-xl font-bold text-slate-900 mb-2">Thanks — we&apos;ll be in touch soon</h3>
       <p className="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto mb-7">
-        Thanks — we&apos;ll be in touch soon to set up your pilot.
+        We received your details and will contact you to set up a simple MATANA pilot for your company.
       </p>
       <button
         type="button"
@@ -150,6 +153,16 @@ function SuccessView({ onClose }: { onClose: () => void }) {
       >
         Close
       </button>
+      <div className="mt-4">
+        <a
+          href={INTRO_CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm text-violet-600 hover:text-violet-700 hover:underline underline-offset-2 transition-colors"
+        >
+          Prefer to choose a time now? →
+        </a>
+      </div>
     </div>
   );
 }
@@ -162,7 +175,7 @@ function FormView({
   values: FormValues;
   errors: FormErrors;
   set: (key: keyof FormValues, val: string) => void;
-  onSubmit: (e: FormEvent) => void;
+  onSubmit: (e: SubmitEvent) => void;
 }) {
   return (
     <>

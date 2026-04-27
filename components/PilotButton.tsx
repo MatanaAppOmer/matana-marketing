@@ -25,9 +25,16 @@ export function openPilotForm() {
   }
 }
 
+// TODO: replace console.log with your analytics provider when ready
+// GA4:     window.gtag?.('event', 'cta_click', { type: 'start_pilot', location })
+// PostHog: posthog?.capture('cta_click', { type: 'start_pilot', location })
+// Custom:  fetch('/api/analytics', { method: 'POST', body: JSON.stringify({ type: 'start_pilot', location }) })
+
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: PilotButtonVariant;
   size?: PilotButtonSize;
+  /** Pass a location string (e.g. "hero", "navbar") to enable click analytics */
+  analyticsLocation?: string;
   children: ReactNode;
 }
 
@@ -35,13 +42,21 @@ export default function PilotButton({
   variant = 'primary',
   size = 'md',
   className = '',
+  analyticsLocation,
   children,
   ...props
 }: Props) {
+  function handleClick() {
+    if (analyticsLocation) {
+      console.log('[Analytics] CTA clicked', { type: 'start_pilot', location: analyticsLocation });
+    }
+    openPilotForm();
+  }
+
   return (
     <button
       type="button"
-      onClick={openPilotForm}
+      onClick={handleClick}
       className={[
         'inline-flex items-center justify-center font-semibold transition-all cursor-pointer',
         VARIANT_CLS[variant],

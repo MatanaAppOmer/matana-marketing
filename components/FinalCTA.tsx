@@ -1,5 +1,6 @@
 import Reveal from "@/components/Reveal";
 import PilotButton from "@/components/PilotButton";
+import IntroLink from "@/components/IntroLink";
 import { INTRO_CALL_URL } from "@/lib/cta";
 
 export default function FinalCTA() {
@@ -38,18 +39,19 @@ export default function FinalCTA() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <PilotButton variant="white" size="lg">
+            <PilotButton variant="white" size="lg" analyticsLocation="final_cta">
               Start a free pilot
             </PilotButton>
-            <a
+            <IntroLink
               href={INTRO_CALL_URL}
+              location="final_cta"
               className="inline-flex items-center justify-center gap-2 bg-transparent text-white font-semibold px-9 py-4 rounded-xl border-2 border-white/50 hover:border-white hover:bg-white/10 transition-all text-base"
             >
               Book a quick intro
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-            </a>
+            </IntroLink>
           </div>
 
           {/* Trust signals */}

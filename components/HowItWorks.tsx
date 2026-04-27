@@ -90,7 +90,7 @@ export default function HowItWorks() {
         {/* Inline CTA nudge */}
         <Reveal delay={300}>
           <div className="text-center mt-12">
-            <PilotButton variant="text" size="sm" className="gap-1.5">
+            <PilotButton variant="text" size="sm" className="gap-1.5" analyticsLocation="how_it_works">
               See it live — start a free pilot
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />

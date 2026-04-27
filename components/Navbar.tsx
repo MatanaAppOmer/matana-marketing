@@ -76,7 +76,7 @@ export default function Navbar() {
             </div>
 
             {/* Primary CTA — highest visual weight */}
-            <PilotButton size="sm">
+            <PilotButton size="sm" analyticsLocation="navbar">
               Start a free pilot
             </PilotButton>
           </div>
