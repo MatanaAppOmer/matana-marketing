@@ -17,6 +17,7 @@ const COMPANY_SIZES = ['1–50', '51–150', '151–350', '350+'] as const;
 interface FormValues {
   fullName: string;
   workEmail: string;
+  phoneNumber: string;
   companyName: string;
   role: string;
   companySize: string;
@@ -28,6 +29,7 @@ type FormErrors = Partial<Record<keyof FormValues, string>>;
 const INITIAL: FormValues = {
   fullName: '',
   workEmail: '',
+  phoneNumber: '',
   companyName: '',
   role: '',
   companySize: '',
@@ -100,6 +102,7 @@ export default function PilotFormModal() {
           role:            values.role,
           companySize:     values.companySize,
           improvementGoal: values.improvements || undefined,
+          phoneNumber:     values.phoneNumber  || undefined,
         }),
       });
       if (!res.ok) {
@@ -244,6 +247,16 @@ function FormView({
             />
           </Field>
         </div>
+
+        <Field label="Phone number" hint="Optional">
+          <input
+            type="tel"
+            placeholder="+972 50 123 4567"
+            value={values.phoneNumber}
+            onChange={e => set('phoneNumber', e.target.value)}
+            className={inputCls(false)}
+          />
+        </Field>
 
         <div className="grid sm:grid-cols-2 gap-4">
           <Field label="Company name" error={errors.companyName} required>
