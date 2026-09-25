@@ -33,10 +33,8 @@ export default function Hero() {
             </div>
 
             {/* Headline — pain-driven, keep as-is */}
-            <h1
-              className="text-5xl lg:text-[3.5rem] font-bold text-slate-900 tracking-tight leading-[1.08] mb-6 anim-fade-in-up"
-              style={{ animationDelay: '80ms' }}
-            >
+            {/* anim-rise (no opacity fade): the headline is the LCP element on mobile */}
+            <h1 className="text-5xl lg:text-[3.5rem] font-bold text-slate-900 tracking-tight leading-[1.08] mb-6 anim-rise">
               Stop running employee experience{" "}
               <span className="bg-gradient-to-r from-violet-600 to-blue-600 bg-clip-text text-transparent">
                 from spreadsheets
@@ -113,11 +111,8 @@ export default function Hero() {
           </div>
 
           {/* ── Right: Product screenshots ───────────────────────────────── */}
-          <div
-            className="relative anim-fade-in-up"
-            id="platform"
-            style={{ animationDelay: '120ms' }}
-          >
+          {/* No fade-in here: this holds the LCP image, so it must paint immediately */}
+          <div className="relative" id="platform">
             {/* Gradient backdrop */}
             <div className="absolute inset-0 bg-gradient-to-br from-violet-50 via-blue-50/60 to-slate-50 rounded-3xl border border-slate-200/80 pointer-events-none" />
             <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/80 pointer-events-none" />

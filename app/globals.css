@@ -51,10 +51,21 @@ body {
   animation: fade-in 0.45s ease-out both;
 }
 
+/* Slide up without fading — visible from the first frame, so it doesn't delay LCP */
+@keyframes rise {
+  from { transform: translateY(18px); }
+  to   { transform: translateY(0); }
+}
+
+.anim-rise {
+  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Respect user preference for reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .anim-fade-in-up,
-  .anim-fade-in {
+  .anim-fade-in,
+  .anim-rise {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
