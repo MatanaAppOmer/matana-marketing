@@ -50,7 +50,20 @@ export default function Reveal({
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+
+    // Safety net: if Safari restores the page from its back/forward cache,
+    // show the element rather than risk leaving it invisible.
+    const show = () => {
+      observer.disconnect();
+      el.style.opacity = '';
+    };
+    const onPageShow = (e: PageTransitionEvent) => { if (e.persisted) show(); };
+    window.addEventListener('pageshow', onPageShow);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('pageshow', onPageShow);
+    };
   }, [delay]);
 
   return (

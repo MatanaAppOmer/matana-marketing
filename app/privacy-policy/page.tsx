@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-white">
 
       {/* ── Minimal top bar ── */}
-      <header className="border-b border-slate-200 bg-white sticky top-0 z-40 backdrop-blur-md bg-white/90">
+      <header className="border-b border-slate-200 bg-white sticky top-0 z-40 md:backdrop-blur-md bg-white/95 md:bg-white/90">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
             <Image

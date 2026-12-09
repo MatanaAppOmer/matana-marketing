@@ -9,9 +9,21 @@ export default function Hero() {
 
       {/* ── Background glow ───────────────────────────────────────────────── */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
-        <div className="absolute -top-48 -left-48 w-[680px] h-[680px] rounded-full bg-violet-200/25 blur-[110px]" />
-        <div className="absolute -top-32 right-0 w-[900px] h-[900px] translate-x-1/4 rounded-full bg-violet-300/18 blur-[130px]" />
-        <div className="absolute top-1/3 right-[8%] w-[520px] h-[520px] rounded-full bg-blue-300/16 blur-[100px]" />
+        {/* Soft glows drawn with radial gradients instead of filter: blur().
+            Large blurred layers exhaust GPU memory on iPhone Safari and make it
+            kill and reload the tab ("This webpage was reloaded…"). */}
+        <div
+          className="absolute -top-48 -left-48 w-[680px] h-[680px] rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgb(221 214 254 / 0.45), rgb(221 214 254 / 0))' }}
+        />
+        <div
+          className="absolute -top-32 right-0 w-[900px] h-[900px] translate-x-1/4 rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgb(196 181 253 / 0.32), rgb(196 181 253 / 0))' }}
+        />
+        <div
+          className="absolute top-1/3 right-[8%] w-[520px] h-[520px] rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgb(147 197 253 / 0.30), rgb(147 197 253 / 0))' }}
+        />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
       </div>
 
@@ -149,11 +161,11 @@ export default function Hero() {
 
             {/* Floating label pills */}
             <div className="absolute bottom-5 left-5 flex items-center gap-2 flex-wrap">
-              <div className="flex items-center gap-2 bg-white/95 backdrop-blur-sm rounded-full px-3.5 py-1.5 shadow-lg border border-slate-200/80">
+              <div className="flex items-center gap-2 bg-white/95 rounded-full px-3.5 py-1.5 shadow-lg border border-slate-200/80">
                 <div className="w-2 h-2 rounded-full bg-gradient-to-br from-violet-500 to-blue-500 shrink-0" />
                 <span className="text-xs font-semibold text-slate-700">HR Dashboard</span>
               </div>
-              <div className="flex items-center gap-2 bg-white/95 backdrop-blur-sm rounded-full px-3.5 py-1.5 shadow-lg border border-slate-200/80">
+              <div className="flex items-center gap-2 bg-white/95 rounded-full px-3.5 py-1.5 shadow-lg border border-slate-200/80">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />

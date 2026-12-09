@@ -62,9 +62,25 @@ export default function PilotFormModal() {
     return () => window.removeEventListener('open-pilot-form', onOpen);
   }, []);
 
+  // Lock page scroll while open. overflow:hidden alone does not stop
+  // background scrolling on iOS Safari, so pin the body in place too.
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!open) return;
+    const scrollY = window.scrollY;
+    const { style } = document.body;
+    style.position = 'fixed';
+    style.top = `-${scrollY}px`;
+    style.left = '0';
+    style.right = '0';
+    style.overflow = 'hidden';
+    return () => {
+      style.position = '';
+      style.top = '';
+      style.left = '';
+      style.right = '';
+      style.overflow = '';
+      window.scrollTo({ top: scrollY, behavior: 'instant' });
+    };
   }, [open]);
 
   function close() {
@@ -124,7 +140,7 @@ export default function PilotFormModal() {
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-slate-900/60"
         onClick={close}
         aria-hidden="true"
       />
@@ -134,7 +150,7 @@ export default function PilotFormModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="pilot-form-title"
-        className="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[95vh] flex flex-col"
+        className="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[95vh] max-h-[95dvh] flex flex-col"
       >
         {/* Gradient accent — non-scrolling */}
         <div className="shrink-0 h-1 bg-gradient-to-r from-violet-600 to-blue-600 rounded-t-3xl sm:rounded-t-3xl" />
@@ -152,7 +168,7 @@ export default function PilotFormModal() {
         </button>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto flex-1 px-7 sm:px-9 pb-7 sm:pb-9 pt-4">
+        <div className="overflow-y-auto flex-1 px-7 sm:px-9 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:pb-9 pt-4">
           {submitted
             ? <SuccessView onClose={close} />
             : <FormView values={values} errors={errors} submitError={submitError} submitting={submitting} set={set} onSubmit={handleSubmit} />
@@ -366,7 +382,7 @@ function Field({
 
 function inputCls(hasError: boolean) {
   return [
-    'w-full px-3.5 py-2.5 text-sm rounded-xl border transition-all',
+    'w-full px-3.5 py-2.5 text-base sm:text-sm rounded-xl border transition-all',
     'text-slate-900 placeholder:text-slate-400',
     'focus:outline-none focus:ring-2 focus:border-transparent',
     hasError
